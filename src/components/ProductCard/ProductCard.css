@@ -1,0 +1,84 @@
+.product-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
+  width: 250px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.product-card h3 {
+  margin: 15px 0 10px;
+  color: #4F362C;
+}
+
+.imagenes{
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden; 
+  }
+
+  .imagenes .imgarriba{
+    border-radius: 4px;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: box-shadow .3s ease;
+  }
+
+
+  .imagenes .imgabajo{
+    position: absolute;
+    width: 150px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(35%); 
+    transition: all .3s ease;
+    opacity: 0%;
+    z-index: 2;
+  }
+
+  .product-card:hover{
+    transform: 
+    perspective(250px)
+    rotateX(10deg)
+    translateY(-5%)
+    translateZ(0);
+  } 
+
+  .imagenes::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-image: 
+    linear-gradient(
+      to bottom,
+      transparent 10%,
+      rgba(0, 0, 0, 0.6) 60%,
+      rgba(0, 0, 0, 0.9) 100
+    );
+    opacity: 0;
+    transition: all .3s ease;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .product-card:hover .imagenes::before{
+    opacity: 1;
+  }
+
+  .product-card:hover .imagenes .imgabajo {
+    opacity: 1;
+    transform: translateX(-50%) translateY(5%); 
+  }

@@ -1,0 +1,92 @@
+/* CONTENEDOR PRINCIPAL DEL NAVBAR */
+.navbar {
+  background-color: #412914; /* Color café oscuro */
+  padding: 15px 5%;
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 100; /* Asegura que quede por encima del video del Hero */
+}
+
+/* LOGO / NOMBRE DE LA MARCA */
+.logo {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* LISTA DE ENLACES (ESCRITORIO) */
+.nav-links {
+  list-style: none;      
+  display: flex;          
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+/* ESTILOS DE LOS LINKS */
+.nav-links a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+/* Link Activo (Donde está parado el usuario) */
+.nav-links a.active {
+  color: #CBAF8D; /* Tono crema dorado */
+  border-bottom: 2px solid #CBAF8D;
+  padding-bottom: 4px;
+}
+
+.nav-links a:hover {
+  color: #CBAF8D;
+}
+
+/* BOTÓN HAMBURGUESA (Oculto por defecto en pantallas grandes) */
+.menu-button {
+  display: none;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 30px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* --- RESPONSIVE PARA DISPOSITIVOS MÓVILES --- */
+@media (max-width: 768px) {
+  .menu-button {
+    display: block; /* Aparece solo en móviles */
+  }
+
+  /* Transformamos la lista en un menú desplegable vertical */
+  .nav-links {
+    display: none; /* Oculto por defecto */
+    flex-direction: column;
+    width: 100%;
+    background-color: #412914;
+    position: absolute;
+    top: 100%; /* Se despliega justo debajo del Navbar */
+    left: 0;
+    padding: 20px 0;
+    gap: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Clase que activa el hook de React al hacer clic */
+  .nav-links.active {
+    display: flex; 
+  }
+  
+  .nav-links a.active {
+    border-bottom: none;
+  }
+}
